@@ -20,6 +20,8 @@ main{max-width:1100px;margin:auto;padding:10px 22px 50px}.hero{padding:24px 0 28
 <div class="field"><label for="duration">Duration</label><select id="duration"><option value="4">4 seconds</option><option value="5" selected>5 seconds</option><option value="8">8 seconds</option></select></div>
 <div class="field"><label for="ratio">Aspect ratio</label><select id="ratio"><option value="16:9">Landscape (16:9)</option><option value="9:16">Portrait (9:16)</option><option value="1:1">Square (1:1)</option></select></div>
 <div class="actions"><button class="primary" id="generate">Generate video</button><button class="secondary" id="clear">Clear</button></div>
+<div class="status">No API provider connected? You can still try an external video generator without entering an API key.</div>
+<div class="actions"><a class="free-link" href="https://wan2.video/" target="_blank" rel="noopener noreferrer">Try free external video generator ↗</a></div>
 <div id="status" class="status" role="status">Ready. Add a prompt and connect a provider in Settings.</div>
 <video id="resultVideo" class="video" controls playsinline></video>
 </section>
