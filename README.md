@@ -11,7 +11,7 @@ Open `index.html` in a browser, or publish the repository with GitHub Pages.
 3. Under **Build and deployment**, select **Deploy from a branch**.
 4. Choose branch **main** and folder **/(root)**, then Save.
 5. Wait for GitHub Pages to provide the site URL.
-
+ 
 ## Connect a video provider
 Open the app's Provider settings and enter a compatible HTTPS API endpoint and (if required) API key. The app sends a JSON POST body with:
 - `task`: `text` or `image`
