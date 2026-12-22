@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c1020">
+<title>My Private AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1020;color:#f4f6ff;font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.app{max-width:780px;margin:auto;min-height:100vh;padding:14px;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:11px;padding:8px 2px 16px;border-bottom:1px solid #252d43}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#8e72ff,#32d9c4);display:grid;place-items:center;font-size:23px}
+h1{font-size:18px;margin:0}small,.muted{color:#9da9c3}header small{font-size:12px}.pill{margin-left:auto;font-size:11px;color:#ffd68a;border:1px solid #594a2f;padding:5px 9px;border-radius:20px}
+.banner{margin:13px 0;background:#191f32;border:1px solid #2b3550;border-radius:14px;padding:11px 13px;color:#aab5cb;font-size:12px;line-height:1.5}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}nav button{white-space:nowrap;background:#171d2e;border:1px solid #2b3550;color:#bac5dc;border-radius:12px;padding:10px 13px}nav button.active{background:#6653cf;color:white;border-color:#8272ef}
+.panel{background:#131a2b;border:1px solid #263149;border-radius:18px;padding:15px;min-height:350px}.panel h2{margin:0 0 5px;font-size:20px}.panel p{margin:4px 0 15px;color:#9da9c3;font-size:13px}
+.chat{display:flex;flex-direction:column;gap:10px;min-height:220px}.msg{padding:12px 14px;border-radius:15px;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}.assistant{background:#20283d;border:1px solid #2c3853;align-self:flex-start}.user{background:#6653cf;align-self:flex-end}
+.composer{display:flex;gap:8px;margin-top:12px}.composer input,.field{flex:1;min-width:0;background:#0f1525;border:1px solid #2a3550;border-radius:13px;padding:12px;color:#fff;font-size:15px}
+button{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;background:#7764e8;color:white;font-weight:600}.secondary{background:#273149;color:#dce4f6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:#1a2235;border:1px solid #2b3550;border-radius:15px;padding:13px}.tile .emoji{font-size:25px}.tile h3{font-size:14px;margin:8px 0 4px}.tile p{font-size:12px;margin:0;color:#9da9c3}.tile button{margin-top:11px;width:100%;font-size:12px}
+label{display:block;color:#aeb9cf;font-size:12px;margin:12px 0 6px}.field{width:100%}
+.avatarrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.avatarcard{border:1px solid #34405c;background:#1a2235;border-radius:16px;padding:10px;text-align:center;cursor:pointer}.avatarcard.selected{border:2px solid #8d76ff;box-shadow:0 0 14px #7560e755}.portrait{height:145px;border-radius:12px;display:grid;place-items:center;font-size:72px;background:radial-gradient(circle at 50% 28%,#e9c4a7,#956a7e 48%,#283354 78%);overflow:hidden}.portrait.asian{background:linear-gradient(145deg,#e7c5ad,#8e5c73,#233453)}.portrait.english{background:linear-gradient(145deg,#f0d0b2,#9a7184,#3c4b69)}.portrait.pakistani{background:linear-gradient(145deg,#d8b28f,#16784e,#233453)}.portrait.french{background:linear-gradient(145deg,#eac4a9,#a67d91,#2c3c62)}.avatarcard strong{display:block;margin-top:8px}.avatarcard small{font-size:11px}
+.stage{background:#0a0f1d;border:1px solid #2b3550;border-radius:18px;padding:14px;margin:12px 0;text-align:center}.stage .portrait{max-width:240px;height:220px;margin:0 auto;font-size:100px;transition:transform .3s}.stage.moving .portrait{animation:avatarMove 1.3s ease-in-out infinite alternate}.stage.talking .portrait{animation:avatarTalk .22s ease-in-out infinite alternate}
+@keyframes avatarMove{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-9px) rotate(2deg)}}@keyframes avatarTalk{from{transform:scale(1)}to{transform:scale(1.025)}}
+.filepick{display:block;padding:22px;border:1px dashed #475473;border-radius:14px;text-align:center;color:#aab5cb}
+footer{text-align:center;font-size:11px;color:#77839d;padding:13px}@media(max-width:440px){.app{padding:10px}.grid,.avatarrow{gap:8px}.tile{padding:11px}.pill{display:none}}
+@keyframes localPreview{from{transform:scale(1) translateY(0)}to{transform:scale(1.06) translateY(-5px)}}
+</style></head>
+<body><div class="app">
+<header><div class="logo">✦</div><div><h1>My Private AI</h1><small>Your personal all-in-one AI workspace</small></div><span class="pill">Prototype</span></header>
+<div class="banner"><b>Prototype status:</b> Avatar controls include a browser animation and speech demo. Real AI-generated video requires a connected video provider/API backend. Do not enter passwords or sensitive data.</div>
+<nav id="nav"><button data-tab="chat">💬 Chat</button><button data-tab="avatars">👩 Avatars</button><button data-tab="video">🎬 Video</button><button data-tab="image">🎨 Images</button><button data-tab="voice">🎙️ Voice</button><button data-tab="files">📂 Files</button><button data-tab="settings">🔐 Settings</button></nav>
+<main id="main"></main><footer>My Private AI • Private-use free browser prototype • Online AI integrations are not connected</footer></div>
+<script>
+const main=document.getElementById('main');let selected='Asian AI',tab='avatars';
+const avatarInfo={'Asian AI':{emoji:'👩🏻',cls:'asian',voice:'en-US'},'English AI':{emoji:'👩🏼',cls:'english',voice:'en-GB'},'Pakistani AI':{emoji:'👩🏽',cls:'pakistani',voice:'en-PK'},'French AI':{emoji:'👩🏼',cls:'french',voice:'fr-FR'}};
+const avatarPanel=`<section class="panel"><h2>👩‍🎤 Choose your AI avatar</h2><p>Fictional avatar options. Select one, enter a line, then try the local motion/speech demo.</p><div class="avatarrow" id="avatarrow"></div><div class="stage" id="stage"><div class="portrait asian" id="stageportrait">👩🏻</div><strong id="stagename">Asian AI</strong><p id="stagehint">Selected avatar</p></div><label>What should your avatar say?</label><textarea class="field" id="saytext" rows="3" placeholder="Hi! Welcome to my video…"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button onclick="animateAvatar()">▶ Animate avatar</button><button class="secondary" onclick="talkAvatar()">🎙️ Speak this line</button><button class="secondary" onclick="stopAvatar()">■ Stop</button></div><div class="banner">This demo animates a simple avatar icon in your browser and can speak text using available device voices. It does not yet create/export a realistic generated video file.</div></section>`;
+const templates={
+chat:`<section class="panel"><h2>Hey bro, welcome back 🤖</h2><p>Chat interface. Connect a model backend for real AI responses.</p><div class="chat" id="chat"><div class="msg assistant">Hi! My AI brain is not connected yet.</div></div><div class="composer"><input id="prompt" placeholder="Message your AI…"><button onclick="send()">Send</button></div></section>`,
+avatars:avatarPanel,
+video:`<section class="panel"><h2>🎬 AI Video Studio</h2><p>Free local preview mode — no account, API key, hosting, or payment required. This creates a browser animation preview, not an AI-generated video file.</p>
+<div class="tile"><h3>Upload a portrait or image</h3><label>Image file</label><input class="field" id="videoimage" type="file" accept="image/*"><label>Motion prompt</label><textarea class="field" id="videoprompt" rows="3" maxlength="1500" placeholder="The person smiles gently, turns toward the camera, hair moves softly in the breeze…"></textarea><label>Motion amount</label><select class="field" id="motion"><option value="auto">Automatic</option><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select><button style="margin-top:12px;width:100%" onclick="generateVideo()">▶ Preview motion (free)</button><div id="videostatus" class="banner">Choose an image and prompt to preview a simple local animation.</div><div id="videoresult"></div></div>
+<div class="banner">Free mode uses your phone browser only. It does not upload your image. This is a simple motion preview, not realistic AI video generation. Use images you own or have permission to animate.</div></section>,
+image:`<section class="panel"><h2>🎨 AI Image Studio</h2><p>Text-to-image workflow (provider not connected).</p><label>Describe image</label><textarea class="field" rows="4" placeholder="Describe what to create…"></textarea><button style="margin-top:12px" onclick="alert('Needs image model provider.')">Generate image</button></section>`,
+voice:`<section class="panel"><h2>🎙️ Voice Assistant</h2><p>Browser speech input/output demo.</p><button onclick="voice()">Start voice input</button><label>Recognized speech</label><textarea id="speech" class="field" rows="4"></textarea><button class="secondary" style="margin-top:12px" onclick="speak()">Read aloud</button></section>`,
+files:`<section class="panel"><h2>📂 File Assistant</h2><p>Local file selection only; analysis needs AI backend.</p><label class="filepick">Choose file<input type="file" id="file" style="display:block;margin:14px auto 0"></label><div id="fileinfo" class="muted"></div></section>`,
+settings:`<section class="panel"><h2>🔐 Privacy Settings</h2><p>Backend login/security are not implemented yet.</p><label>AI provider</label><select class="field"><option>Not connected</option><option>Self-hosted (planned)</option><option>API provider (planned)</option></select><div class="banner">API keys should be kept server-side, never embedded in this HTML app.</div></section>`
+};
+async function generateVideo(){
+ const file=document.getElementById('videoimage')?.files?.[0], prompt=document.getElementById('videoprompt')?.value?.trim(), motion=document.getElementById('motion')?.value||'auto';
+ const status=document.getElementById('videostatus'), result=document.getElementById('videoresult');
+ if(!file){status.textContent='Please select an image first.';return}
+ if(!prompt){status.textContent='Please enter a motion prompt.';return}
+ result.innerHTML='';
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const wrap=document.createElement('div');wrap.style='margin-top:12px;text-align:center;background:#0a0f1d;border-radius:14px;padding:12px;overflow:hidden';
+  const img=document.createElement('img');img.src=reader.result;img.alt='Local motion preview';img.style='max-width:100%;max-height:360px;border-radius:12px;object-fit:contain;animation:localPreview 2.4s ease-in-out infinite alternate';
+  if(motion==='small')img.style.animationDuration='4s';else if(motion==='large')img.style.animationDuration='1.2s';
+  const note=document.createElement('p');note.textContent='Local animation preview only. The prompt is saved only in this open page; no AI video file was generated.';note.style='color:#aeb8d0;font-size:12px';
+  wrap.appendChild(img);wrap.appendChild(note);result.appendChild(wrap);
+  status.textContent='Preview running in your browser. No payment or upload.';
+ };
+ reader.readAsDataURL(file);
+}
+
+function render(t){tab=t;main.innerHTML=templates[t];document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='avatars')drawAvatars();if(t==='files'){let f=document.getElementById('file');f.onchange=e=>document.getElementById('fileinfo').textContent=e.target.files[0]?.name||''}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>render(b.dataset.tab));
+function drawAvatars(){let row=document.getElementById('avatarrow');row.innerHTML='';Object.entries(avatarInfo).forEach(([name,info])=>{let c=document.createElement('div');c.className='avatarcard'+(name===selected?' selected':'');c.innerHTML=`<div class="portrait ${info.cls}">${info.emoji}</div><strong>${name}</strong><small>Fictional character</small>`;c.onclick=()=>{selected=name;drawAvatars();updateStage()};row.appendChild(c)});updateStage()}
+function updateStage(){let info=avatarInfo[selected];document.getElementById('stageportrait').className='portrait '+info.cls;document.getElementById('stageportrait').textContent=info.emoji;document.getElementById('stagename').textContent=selected}
+function animateAvatar(){let stage=document.getElementById('stage');stage.classList.remove('talking');stage.classList.add('moving');document.getElementById('stagehint').textContent='Motion demo running — tap Stop to finish'}
+function talkAvatar(){let text=document.getElementById('saytext').value.trim();if(!text){alert('Enter a line for your avatar to say first.');return}let stage=document.getElementById('stage');stage.classList.remove('moving');stage.classList.add('talking');if(!('speechSynthesis'in window)){alert('Speech synthesis is not supported in this browser.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=avatarInfo[selected].voice;u.onend=()=>stage.classList.remove('talking');speechSynthesis.speak(u)}
+function stopAvatar(){document.getElementById('stage').classList.remove('moving','talking');if('speechSynthesis'in window)speechSynthesis.cancel();document.getElementById('stagehint').textContent='Animation stopped'}
+function send(){let i=document.getElementById('prompt'),v=i.value.trim();if(!v)return;let c=document.getElementById('chat');for(let [cls,txt] of [['user',v],['assistant',"I received that in the prototype. A real AI model must be connected for intelligent replies."]]){let d=document.createElement('div');d.className='msg '+cls;d.textContent=txt;c.appendChild(d)}i.value=''}
+function voice(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Speech recognition not supported.');return}let r=new SR();r.lang='en-US';r.onresult=e=>document.getElementById('speech').value=e.results[0][0].transcript;r.start()}
+function speak(){let t=document.getElementById('speech').value;if(t&&'speechSynthesis'in window)speechSynthesis.speak(new SpeechSynthesisUtterance(t))}
+render('avatars');
+</script></body></html>
